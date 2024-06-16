@@ -1,0 +1,11 @@
+Repeatedly querying the Entity table for each ID.
+
+N+1 Select Problem:
+loading collections lazily and causing multiple queries to be executed for each parent entity.
+
+Improving the Code
+Use Fetch Join to Avoid N+1 Problem:
+Use JOIN FETCH in your repository method to fetch child entities along with parent entities in a single query.
+
+Mappings:
+Ensure your entity mappings are optimized for the use case. Use @OneToMany(fetch = FetchType.LAZY) with @BatchSize or @Fetch(FetchMode.SUBSELECT) to minimize the number of queries.
